@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f2a24"/>
+      <stop offset="0.52" stop-color="#071612"/>
+      <stop offset="1" stop-color="#030b09"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dff7ec"/>
+      <stop offset="0.36" stop-color="#5cd6b0"/>
+      <stop offset="0.72" stop-color="#2f8c72"/>
+      <stop offset="1" stop-color="#bdeed8"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6ecd6"/>
+      <stop offset="1" stop-color="#c2a66a"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="0.5" cy="0.34" r="0.7">
+      <stop offset="0" stop-color="#5cd6b0" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#5cd6b0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <!-- aura -->
+  <circle cx="256" cy="250" r="210" fill="url(#aura)" filter="url(#glow)"/>
+
+  <!-- shield / signal core -->
+  <path d="M256 26 L446 132 V380 L256 486 L66 380 V132 Z" fill="url(#ink)"/>
+  <path d="M256 26 L446 132 V380 L256 486 L66 380 V132 Z" fill="none" stroke="url(#ice)" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M256 58 L416 150 V362 L256 454 L96 362 V150 Z" fill="none" stroke="#5cd6b0" stroke-opacity="0.28" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- top signal notch -->
+  <path d="M206 86 H306 L330 112 H182 Z" fill="url(#mint)" opacity="0.9"/>
+  <circle cx="256" cy="99" r="6" fill="#071612"/>
+
+  <!-- monogram T -->
+  <rect x="126" y="176" width="122" height="34" rx="12" fill="url(#mint)"/>
+  <rect x="168" y="210" width="38" height="104" rx="12" fill="url(#mint)" opacity="0.82"/>
+
+  <!-- monogram M -->
+  <rect x="254" y="202" width="34" height="122" rx="12" fill="url(#mint)" opacity="0.82"/>
+  <rect x="350" y="202" width="34" height="122" rx="12" fill="url(#mint)" opacity="0.82"/>
+  <path d="M289 210 L319 268 L349 210" fill="none" stroke="url(#mint)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- divider -->
+  <rect x="196" y="334" width="120" height="8" rx="4" fill="url(#ice)" opacity="0.85"/>
+
+  <!-- name: kept exactly as TM HUB -->
+  <text x="256" y="382" text-anchor="middle" font-family="Cairo, Arial, sans-serif" font-size="48" font-weight="900" letter-spacing="4" fill="url(#ice)">TM HUB</text>
+
+  <!-- corner spark -->
+  <path d="M414 150 C417 164 421 168 435 171 C421 174 417 178 414 192 C411 178 407 174 393 171 C407 168 411 164 414 150 Z" fill="url(#mint)" opacity="0.85"/>
+</svg>
