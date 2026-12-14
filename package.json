@@ -1,0 +1,14 @@
+{
+  "name": "tm-hub-link",
+  "version": "1.1.17",
+  "private": true,
+  "description": "TM HUB Link PWA (camera, offline map, music, YouTube)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check js/app.js && node --check js/i18n.js && node --check sw.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

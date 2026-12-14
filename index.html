@@ -1,0 +1,574 @@
+﻿<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06110d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TM HUB">
+  <meta name="description" content="TM HUB · Link — كاميرا خلفية، خريطة أوفلاين، موسيقى، ويوتيوب في تطبيق واحد.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon-32.png?v=30" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png?v=30">
+  <link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png?v=30">
+  <link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png?v=30">
+  <link rel="apple-touch-icon" sizes="120x120" href="icons/icon-120.png?v=30">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/app.css?v=30">
+  <title>TM HUB · Link</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" data-go="home" aria-label="TM HUB · Link">
+        <img class="brand-logo" src="icons/icon-192.png?v=30" width="40" height="40" alt="TM HUB">
+        <span class="brand-text">
+          <strong>TM HUB</strong>
+          <small>LINK · كاميرا · خريطة · موسيقى</small>
+        </span>
+      </a>
+      <div class="top-actions">
+        <button id="camPill" class="pill" type="button" data-go="camera" aria-label="حالة TM Cam">
+          <span class="dot"></span>
+          <span id="camPillText">TM Cam غير متصل</span>
+        </button>
+        <button id="installBtn" class="icon-btn" type="button" hidden aria-label="تثبيت التطبيق">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- HOME -->
+      <section id="screen-home" class="screen active" data-screen="home">
+        <div class="car-dash">
+          <div class="car-dash-top">
+            <div>
+              <span class="eyebrow" data-i18n="splash.tag">TM HUB · LINK · وضع القيادة</span>
+              <div class="car-dash-brand">TM HUB <span>DRIVE</span></div>
+            </div>
+            <div class="car-dash-clock-wrap">
+              <div class="car-dash-clock" id="dashClock">--:--</div>
+              <small class="car-dash-zone" id="dashClockZone" hidden></small>
+            </div>
+          </div>
+
+          <div class="car-dash-main">
+            <div class="speedo">
+              <div class="speedo-ring">
+                <svg viewBox="0 0 220 220" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="spdG" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#34d399"/>
+                      <stop offset="100%" stop-color="#10b981"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="110" cy="110" r="96" class="speedo-track"/>
+                  <circle cx="110" cy="110" r="96" class="speedo-fill" id="speedRing"/>
+                </svg>
+                <div class="speedo-center">
+                  <div class="speedo-value" id="speedValue">0</div>
+                  <div class="speedo-unit">km/h</div>
+                </div>
+              </div>
+              <div class="speedo-label" id="speedLabel">GPS</div>
+            </div>
+
+            <div class="car-dash-side">
+              <div class="dash-stat">
+                <span class="dash-stat-label" data-i18n="map.myLocation">موقعي</span>
+                <strong class="dash-stat-value" id="dashLocation">--</strong>
+              </div>
+              <div class="dash-stat">
+                <span class="dash-stat-label">GPS</span>
+                <strong class="dash-stat-value" id="dashGps">جاهز</strong>
+              </div>
+              <div class="dash-stat">
+                <span class="dash-stat-label" data-i18n="feat.map">خريطة أوفلاين</span>
+                <strong class="dash-stat-value">Offline</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="car-dash-actions">
+            <button class="btn primary" type="button" data-go="camera">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+              <span data-i18n="splash.openCamera">فتح الكاميرا</span>
+            </button>
+            <button class="btn ghost" type="button" data-go="map">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>
+              <span data-i18n="splash.map">الخريطة</span>
+            </button>
+            <button class="btn ghost" type="button" data-go="music">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+              <span data-i18n="nav.music">الموسيقى</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="status-strip">
+          <div class="status-item">
+            <span class="status-dot" id="homeCamDot"></span>
+            <div><strong id="homeCamState">الكاميرا غير متصلة</strong><small>TM Cam</small></div>
+          </div>
+          <div class="status-item">
+            <span class="status-dot ok"></span>
+            <div><strong>خريطة أوفلاين</strong><small>OpenStreetMap</small></div>
+          </div>
+          <div class="status-item">
+            <span class="status-dot ok"></span>
+            <div><strong>موسيقى محلية</strong><small>من جهازك</small></div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2>الميزات</h2>
+          <span class="muted">تطبيق واحد</span>
+        </div>
+
+        <div class="feature-grid">
+          <button class="feature-card" type="button" data-go="camera">
+            <span class="feature-icon emerald">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            </span>
+            <span class="feature-copy">
+              <strong>الكاميرا الخلفية</strong>
+              <small>TM Cam · Wi-Fi · فتح يدوي</small>
+            </span>
+            <span class="arrow">‹</span>
+          </button>
+
+          <button class="feature-card" type="button" data-go="map">
+            <span class="feature-icon cyan">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>
+            </span>
+            <span class="feature-copy">
+              <strong>الخريطة</strong>
+              <small>أوفلاين · OpenStreetMap</small>
+            </span>
+            <span class="arrow">‹</span>
+          </button>
+
+          <button class="feature-card" type="button" data-go="music">
+            <span class="feature-icon amber">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+            </span>
+            <span class="feature-copy">
+              <strong>الموسيقى</strong>
+              <small>ملفات محلية · مشغل كامل</small>
+            </span>
+            <span class="arrow">‹</span>
+          </button>
+
+          <button class="feature-card" type="button" data-go="music" data-focus="youtube">
+            <span class="feature-icon red">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>
+            </span>
+            <span class="feature-copy">
+              <strong>يوتيوب</strong>
+              <small>مشغل رسمي · أونلاين</small>
+            </span>
+            <span class="arrow">‹</span>
+          </button>
+        </div>
+
+        <div class="notice">
+          <strong>ملاحظة:</strong> يوتيوب يحتاج إنترنت، والكاميرا Wi-Fi تحتاج الاتصال بجهاز TM Cam. الخريطة والموسيقى يعملان بدون إنترنت.
+        </div>
+      </section>
+
+      <!-- CAMERA -->
+      <section id="screen-camera" class="screen" data-screen="camera">
+        <div class="screen-head">
+          <div>
+            <span class="eyebrow" data-i18n="cam.eyebrow">TM CAM</span>
+            <h2 data-i18n="cam.title">الكاميرا الخلفية</h2>
+          </div>
+          <span class="pill" id="cameraStatusPill"><span class="dot"></span><span id="cameraStatusText">غير متصل</span></span>
+        </div>
+
+        <div class="camera-stage" id="cameraStage">
+          <div class="camera-placeholder" id="camPlaceholder">
+            <div class="camera-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            </div>
+            <h3>TM Cam غير متصل</h3>
+            <p>أدخل رابط بث الكاميرا، أو جرّب وضع العرض التجريبي.</p>
+            <div class="camera-placeholder-actions">
+              <button class="btn primary" type="button" id="btnConnectCamera">اتصال TM Cam</button>
+              <button class="btn ghost" type="button" id="btnDemoCamera">وضع تجريبي</button>
+            </div>
+          </div>
+
+          <img id="camStream" class="cam-media" alt="بث كاميرا TM Cam" hidden>
+          <video id="deviceVideo" class="cam-media" playsinline muted hidden></video>
+
+          <div class="camera-demo" id="camDemo" hidden>
+            <div class="demo-road"></div>
+            <div class="demo-car">TM</div>
+            <span>TM CAM · DEMO</span>
+          </div>
+
+          <div class="camera-overlay" id="cameraOverlay" hidden>
+            <span class="live-dot"></span>
+            <span>LIVE</span>
+            <span class="camera-overlay-time" id="cameraTime">--:--</span>
+          </div>
+
+          <button class="camera-fullscreen" type="button" id="btnFullscreenCamera" aria-label="ملء الشاشة" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          </button>
+        </div>
+
+        <div class="camera-controls">
+          <button class="control-btn" type="button" id="btnDeviceCamera">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="3"/><circle cx="12" cy="17" r="1"/></svg>
+            كاميرا الجهاز
+          </button>
+          <button class="control-btn" type="button" id="btnSnapshot">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            لقطة
+          </button>
+          <button class="control-btn danger" type="button" id="btnStopCamera">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            إيقاف
+          </button>
+        </div>
+
+        <details class="panel" id="cameraConfig">
+          <summary>إعدادات TM Cam</summary>
+          <label class="field">
+            <span>رابط بث الكاميرا (MJPEG أو HLS)</span>
+            <input id="camUrlInput" type="url" inputmode="url" placeholder="http://192.168.4.1:81/stream" autocomplete="off" maxlength="2048" spellcheck="false">
+          </label>
+          <div class="row-actions">
+            <button class="btn primary small" type="button" id="btnSaveCamUrl">حفظ الرابط</button>
+            <button class="btn ghost small" type="button" id="btnClearCamUrl">مسح</button>
+          </div>
+          <p class="hint">إذا كانت الكاميرا تدعم MJPEG استخدم رابط الصورة، وإذا كانت HLS استخدم رابط m3u8. على iPhone/iPad يعمل HLS في Safari.</p>
+        </details>
+
+        <div class="notice">
+          الكاميرا لا تنتقل عبر البلوتوث. الفيديو عبر Wi-Fi أو كابل، والبلوتوث للتحكم فقط.
+        </div>
+      </section>
+
+      <!-- MAP -->
+      <section id="screen-map" class="screen" data-screen="map">
+        <div class="screen-head">
+          <div>
+            <span class="eyebrow" data-i18n="map.eyebrow">MAP</span>
+            <h2 data-i18n="map.title">الخريطة</h2>
+          </div>
+          <span class="pill" id="mapNetPill"><span class="dot"></span><span id="mapNetText" data-i18n="map.online">أونلاين</span></span>
+        </div>
+
+        <div class="map-search-row">
+          <input id="mapSearchInput" type="search" placeholder="ابحث عن مكان أو محل..." data-i18n-placeholder="map.searchPlaceholder" autocomplete="off" maxlength="200" aria-label="البحث في الخريطة">
+          <button class="btn primary small" type="button" id="btnMapSearch" data-i18n="map.search">بحث</button>
+        </div>
+
+        <ul class="map-results" id="mapSearchResults" hidden></ul>
+
+        <div class="poi-filters" id="poiFilters" role="group" aria-label="تصنيف الأماكن">
+          <button class="chip active" type="button" data-cat="all" data-i18n="map.all">الكل</button>
+          <button class="chip" type="button" data-cat="shops" data-i18n="map.shops">محلات</button>
+          <button class="chip" type="button" data-cat="hotels" data-i18n="map.hotels">فنادق</button>
+          <button class="chip" type="button" data-cat="food" data-i18n="map.food">مطاعم</button>
+          <button class="chip" type="button" data-cat="health" data-i18n="map.health">صحة</button>
+          <button class="chip" type="button" data-cat="services" data-i18n="map.services">خدمات</button>
+          <button class="chip" type="button" data-cat="fun" data-i18n="map.fun">ترفيه</button>
+          <button class="chip" type="button" data-cat="landmark" data-i18n="map.landmark">معالم</button>
+        </div>
+
+        <div class="map-toolbar">
+          <button class="btn ghost small" type="button" id="btnLocate">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+            <span data-i18n="map.myLocation">موقعي</span>
+          </button>
+          <button class="btn ghost small" type="button" id="btnPoiToggle">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5h16v4M5 9v10h14V9M9 19v-6h6v6"/></svg>
+            <span data-i18n="map.names">أسماء الأماكن</span>
+          </button>
+          <button class="btn ghost small" type="button" id="btnCacheMap">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/></svg>
+            <span data-i18n="map.download">تحميل المنطقة</span>
+          </button>
+          <select id="mapRadius" class="mini-select" aria-label="حجم منطقة التحميل">
+            <option value="1" data-i18n="map.small">صغيرة</option>
+            <option value="2" selected data-i18n="map.medium">متوسطة</option>
+            <option value="3" data-i18n="map.large">كبيرة</option>
+          </select>
+          <button class="btn ghost small" type="button" id="btnMapFullscreen">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+            <span data-i18n="map.fullscreen">ملء الشاشة</span>
+          </button>
+        </div>
+
+        <div id="map" class="map-canvas" aria-label="خريطة أوفلاين"></div>
+
+        <div class="map-footer">
+          <span id="mapAttribution">© OpenStreetMap</span>
+          <span id="poiStatus" class="muted" data-i18n="map.poiLoading">تُحمّل أسماء الأماكن تلقائياً حول الخريطة.</span>
+        </div>
+
+        <ul class="poi-list" id="poiList" hidden></ul>
+
+        <div class="notice">
+          <span data-i18n="map.notice">الخريطة هي OpenStreetMap وليست Google Maps. تعمل أوفلاين بعد «تحميل المنطقة». أسماء المحلات والفنادق والمطاعم والخدمات تُحمّل تلقائياً عند فتح الخريطة وتظهر على العلامات فوق المكان مباشرة. على آيباد Wi-Fi فقط قد لا يظهر موقعك المتحرك بدون GPS.</span>
+        </div>
+      </section>
+
+      <!-- MUSIC -->
+      <section id="screen-music" class="screen" data-screen="music">
+        <div class="screen-head">
+          <div>
+            <span class="eyebrow" data-i18n="music.eyebrow">MEDIA</span>
+            <h2 data-i18n="music.title">الموسيقى ويوتيوب</h2>
+          </div>
+        </div>
+
+        <section class="media-card" id="localMusicCard">
+          <div class="media-head">
+            <div>
+              <h3 data-i18n="music.local">موسيقى من جهازك</h3>
+              <p class="muted" data-i18n="music.localSub">تعمل أوفلاين.</p>
+            </div>
+            <label class="btn primary small file-btn">
+              <input id="musicFileInput" type="file" accept="audio/*" multiple hidden>
+              <span data-i18n="music.add">إضافة أغاني</span>
+            </label>
+          </div>
+
+          <div class="player">
+            <div class="player-art" id="playerArt">â™ھ</div>
+            <div class="player-info">
+              <strong id="playerTitle" data-i18n="music.noTrack">لا يوجد عنوان</strong>
+              <small id="playerSubtitle" data-i18n="music.choose">اختر ملفاً صوتياً</small>
+              <div class="seek-row">
+                <span id="playerCurrent">0:00</span>
+                <input id="playerSeek" type="range" min="0" max="1000" value="0" aria-label="موضع التشغيل">
+                <span id="playerDuration">0:00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="player-controls">
+            <button class="control-btn" type="button" id="btnPrevTrack" aria-label="السابق">âڈ®</button>
+            <button class="control-btn play" type="button" id="btnPlayPause" aria-label="تشغيل">â–¶</button>
+            <button class="control-btn" type="button" id="btnNextTrack" aria-label="التالي">âڈ­</button>
+            <input id="volumeInput" type="range" min="0" max="1" step="0.05" value="0.9" aria-label="الصوت">
+          </div>
+
+          <ul class="playlist" id="playlist">
+            <li class="empty" data-i18n="music.empty">لم تتم إضافة أغاني بعد.</li>
+          </ul>
+          <p class="hint"><span data-i18n="music.hint">الأغاني التي تضيفها تُحفظ داخل التطبيق وتبقى بعد إغلاقه وتعمل بدون إنترنت. اضغط ✕ لحذف أغنية من القائمة.</span></p>
+          <audio id="audioPlayer" preload="metadata"></audio>
+        </section>
+
+        <section class="media-card youtube-shell" id="youtubeCard">
+          <div class="yt-topbar">
+            <div class="yt-brand">
+              <span class="yt-play" aria-hidden="true">â–¶</span>
+              <span>
+                <strong>YouTube</strong>
+                <small>يعمل داخل التطبيق</small>
+              </span>
+            </div>
+            <span class="badge red">ONLINE</span>
+          </div>
+
+          <div class="yt-searchbar">
+            <input id="youtubeSearchInput" type="search" placeholder="ابحث في يوتيوب داخل التطبيق..." data-i18n-placeholder="yt.searchPlaceholder" autocomplete="off" maxlength="200" aria-label="البحث في يوتيوب">
+            <button class="yt-search-btn" type="button" id="btnYoutubeSearch" aria-label="بحث" data-i18n="yt.search">بحث</button>
+          </div>
+
+          <div class="yt-suggest" id="youtubeSuggest">
+            <button type="button" data-query="قرآن كريم" data-i18n="yt.quran">قرآن</button>
+            <button type="button" data-query="أغاني عربية" data-i18n="yt.arabic">أغاني عربية</button>
+            <button type="button" data-query="أخبار" data-i18n="yt.news">أخبار</button>
+            <button type="button" data-query="مقاطع مضحكة" data-i18n="yt.funny">مقاطع مضحكة</button>
+            <button type="button" id="btnYoutubeTrending" data-i18n="yt.trending">الرائج</button>
+            <button type="button" id="btnYoutubeSubs" data-i18n="yt.subs">قنواتي</button>
+          </div>
+
+          <div class="yt-setup" id="ytSetupCard" hidden>
+            <strong>البحث يعمل الآن بدون مفتاح</strong>
+            <p>اكتب أي شيء في البحث وستظهر لك المقاطع مباشرة داخل التطبيق، مع زر «عرض المزيد». مفتاح YouTube Data API اختياري ويُستخدم فقط لعرض «الرائج» ونتائج أوسع.</p>
+            <button class="btn primary small" type="button" data-go="settings">إضافة مفتاح اختياري</button>
+          </div>
+
+          <div class="youtube-results-head" id="youtubeResultsHead" hidden>
+            <strong id="youtubeResultsTitle">النتائج</strong>
+            <span class="muted small" id="youtubeResultsMeta"></span>
+          </div>
+          <div class="youtube-results" id="youtubeResults" hidden></div>
+          <button class="btn ghost small yt-more" type="button" id="btnYoutubeMore" hidden>عرض المزيد من النتائج</button>
+
+          <div class="youtube-frame-wrap" id="youtubeFrameWrap" hidden>
+            <iframe id="youtubeFrame" title="مشغل يوتيوب" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <p class="yt-now" id="youtubeNowPlaying" hidden></p>
+
+          <div class="yt-section">
+            <div class="yt-section-head">
+              <strong>قنواتي</strong>
+              <small class="muted">بدون تسجيل دخول · آخر الفيديوهات عبر RSS</small>
+            </div>
+            <div class="yt-channel-add">
+              <input id="ytChannelInput" type="text" placeholder="UC... أو رابط /channel/UC..." autocomplete="off" maxlength="300" spellcheck="false" aria-label="معرّف قناة يوتيوب">
+              <button class="btn primary small" type="button" id="btnAddChannel">إضافة قناة</button>
+            </div>
+            <ul class="yt-channel-list" id="ytChannelList"></ul>
+            <p class="hint">افتح القناة في يوتيوب، ثم انسخ معرّفها الذي يبدأ بـ UC من رابط <code>/channel/UC...</code>. تُعرض آخر 15 فيديو لكل قناة داخل التطبيق.</p>
+          </div>
+
+          <label class="field">
+            <span>أو ألصق رابط فيديو يوتيوب للتشغيل داخل التطبيق</span>
+            <div class="input-row">
+              <input id="youtubeUrlInput" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off" maxlength="2048" spellcheck="false">
+              <button class="btn primary small" type="button" id="btnYoutubePlay">تشغيل</button>
+            </div>
+          </label>
+
+          <p class="hint">البحث يعمل داخل التطبيق بدون أي مفتاح: اكتب ما تريد وستظهر المقاطع مع الصور والعناوين وزر «عرض المزيد». إضافة مفتاح YouTube Data API اختيارية وتضيف «الرائج» ونتائج أوسع. لا يوجد أي تحويل إلى يوتيوب خارج التطبيق، والتشغيل دائماً عبر مشغل يوتيوب الرسمي بدون تحميل أو تجاوز إعلانات.</p>
+        </section>
+
+        <div class="notice">
+          يمكن تشغيل صوت التطبيق من سماعات السيارة عبر بلوتوث SYNC أو AUX. التطبيق لا يتحكم بمسجل السيارة.
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="screen-settings" class="screen" data-screen="settings">
+        <div class="screen-head">
+          <div>
+            <span class="eyebrow" data-i18n="settings.eyebrow">SETTINGS</span>
+            <h2 data-i18n="settings.title">الإعدادات</h2>
+          </div>
+        </div>
+
+        <details class="panel" open>
+          <summary data-i18n="settings.language">اللغة</summary>
+          <label class="field">
+            <span data-i18n="settings.languageSub">اختر لغة التطبيق كاملة.</span>
+            <select id="langSelect" class="mini-select" style="width:100%;min-height:46px;padding:10px 12px;">
+              <option value="ar">العربية</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+        </details>
+
+        <details class="panel">
+          <summary data-i18n="settings.camTitle">إعداد رابط TM Cam</summary>
+          <label class="field">
+            <span>رابط بث TM Cam</span>
+            <input id="settingsCamUrl" type="url" inputmode="url" placeholder="http://192.168.4.1:81/stream" autocomplete="off" maxlength="2048" spellcheck="false">
+          </label>
+          <div class="row-actions">
+            <button class="btn primary small" type="button" id="btnSettingsSaveCam" data-i18n="settings.ytSave">حفظ</button>
+            <button class="btn ghost small" type="button" id="btnSettingsTestCam">Test</button>
+          </div>
+        </details>
+
+        <details class="panel">
+          <summary>الخريطة</summary>
+          <div class="grid-2">
+            <label class="field">
+              <span data-i18n="settings.lat">خط العرض</span>
+              <input id="mapLatInput" type="number" step="0.000001" inputmode="decimal">
+            </label>
+            <label class="field">
+              <span data-i18n="settings.lng">خط الطول</span>
+              <input id="mapLngInput" type="number" step="0.000001" inputmode="decimal">
+            </label>
+          </div>
+          <div class="row-actions">
+            <button class="btn primary small" type="button" id="btnSaveMapCenter" data-i18n="settings.saveCenter">حفظ المركز</button>
+            <button class="btn ghost small" type="button" id="btnUseLocation" data-i18n="settings.useLocation">استخدم موقعي</button>
+          </div>
+          <p class="hint">على آيباد Wi-Fi فقط قد لا يتوفر GPS. استخدم الجوال أو GPS خارجي إذا احتجت تتبعاً حقيقياً.</p>
+        </details>
+
+        <details class="panel">
+          <summary data-i18n="settings.ytTitle">YouTube Data API</summary>
+          <label class="field">
+            <span>مفتاح YouTube Data API v3 — اختياري (الرائج ونتائج أوسع)</span>
+            <input id="youtubeApiKeyInput" type="password" autocomplete="new-password" maxlength="128" spellcheck="false" placeholder="مفتاح YouTube Data API (اختياري)" data-i18n-placeholder="settings.ytPlaceholder">
+          </label>
+          <div class="row-actions">
+            <button class="btn primary small" type="button" id="btnSaveYoutubeKey" data-i18n="settings.ytSave">حفظ</button>
+            <button class="btn ghost small" type="button" id="btnClearYoutubeKey" data-i18n="settings.ytRemove">إزالة</button>
+          </div>
+          <p class="hint">المفتاح اختياري تماماً؛ البحث والصور والعناوين تعمل بدونه. احصل عليه مجاناً من Google Cloud Console (YouTube Data API v3) فقط إذا أردت «الرائج». المفتاح يُحفظ على جهازك فقط.</p>
+        </details>
+
+        <details class="panel">
+          <summary data-i18n="settings.app">التطبيق</summary>
+          <div class="settings-row">
+            <div><strong data-i18n="install.install">تثبيت</strong><small data-i18n="install.text">يعمل كتطبيق كامل بدون شريط متصفح.</small></div>
+            <button class="btn primary small" type="button" id="btnInstallSettings" data-i18n="install.install">تثبيت</button>
+          </div>
+          <div class="settings-row">
+            <div><strong data-i18n="settings.clearMap">مسح كاش الخريطة</strong><small>يحذف البلاطات المخزنة.</small></div>
+            <button class="btn ghost small" type="button" id="btnClearTileCache" data-i18n="settings.ytRemove">إزالة</button>
+          </div>
+          <div class="settings-row">
+            <div><strong data-i18n="settings.version">الإصدار:</strong><small id="appVersion">TM HUB 1.1.17</small></div>
+          </div>
+        </details>
+
+        <details class="panel">
+          <summary>حول التطبيق</summary>
+          <p class="hint">TM HUB · Link نسخة ويب خفيفة تعمل من المتصفح (PWA). الكاميرا تتصل بجهاز TM Cam. الموسيقى تعمل أوفلاين داخل الجهاز. الخريطة OpenStreetMap وليست Google Maps. لا يتم تحميل بيانات يوتيوب.</p>
+        </details>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="التنقل">
+      <button class="tab active" type="button" data-go="home">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z"/></svg>
+        <span data-i18n="nav.home">الرئيسية</span>
+      </button>
+      <button class="tab" type="button" data-go="camera">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <span data-i18n="nav.cam">الكاميرا</span>
+      </button>
+      <button class="tab" type="button" data-go="map">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>
+        <span data-i18n="nav.map">الخريطة</span>
+      </button>
+      <button class="tab" type="button" data-go="music">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+        <span data-i18n="nav.music">الموسيقى</span>
+      </button>
+      <button class="tab" type="button" data-go="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1 1.56V21h-4v-.09a1.7 1.7 0 0 0-1-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1H3v-4h.09a1.7 1.7 0 0 0 1.56-1 1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.56V3h4v.09a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.56 1H21v4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+        <span data-i18n="nav.settings">الإعدادات</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="installBanner" class="install-banner" hidden>
+    <div>
+      <strong data-i18n="install.title">ثبّت TM HUB على جهازك</strong>
+      <small data-i18n="install.text">يعمل كتطبيق كامل بدون شريط متصفح.</small>
+    </div>
+    <div class="install-actions">
+      <button class="btn primary small" type="button" id="btnInstallNow" data-i18n="install.install">تثبيت</button>
+      <button class="btn ghost small" type="button" id="btnDismissInstall" data-i18n="install.later">لاحقاً</button>
+    </div>
+  </div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/i18n.js?v=30"></script>
+  <script src="js/app.js?v=30"></script>
+</body>
+</html>
+
+

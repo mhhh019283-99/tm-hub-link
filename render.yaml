@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: tm-hub-link
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.js
+    healthCheckPath: /
+    autoDeploy: false
